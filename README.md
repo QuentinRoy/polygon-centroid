@@ -1,24 +1,43 @@
-[![Build Status](https://travis-ci.org/QuentinRoy/polygon-centroid.svg?branch=master)](https://travis-ci.org/QuentinRoy/polygon-centroid)
-[![codecov](https://codecov.io/gh/QuentinRoy/polygon-centroid/branch/master/graph/badge.svg)](https://codecov.io/gh/QuentinRoy/polygon-centroid)
-[![dependencies Status](https://david-dm.org/quentinroy/polygon-centroid/status.svg)](https://david-dm.org/quentinroy/polygon-centroid)
-[![devDependencies Status](https://david-dm.org/quentinroy/polygon-centroid/dev-status.svg)](https://david-dm.org/quentinroy/polygon-centroid?type=dev)
-[![npm version](https://img.shields.io/npm/v/@quentinroy/polygon-centroid.svg)](https://www.npmjs.com/package/@quentinroy/polygon-centroid)
-
 # @quentinroy/polygon-centroid
 
-Calculate the centroid of any non-self-intersecting closed polygon.
+[![CI](https://github.com/QuentinRoy/polygon-centroid/actions/workflows/ci.yml/badge.svg)](https://github.com/QuentinRoy/polygon-centroid/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@quentinroy/polygon-centroid.svg)](https://www.npmjs.com/package/@quentinroy/polygon-centroid)
+
+Find the centroid (the center of mass) of a polygon.
 
 ## Install
 
-`npm install @quentinroy/polygon-centroid`
+```sh
+npm install @quentinroy/polygon-centroid
+```
+
+You need Node 22 or later. The package is an ES module and includes TypeScript types.
 
 ## Example
 
 ```js
-const polygonCentroid = require("@quentinroy/polygon-centroid");
+import { polygonCentroid } from "@quentinroy/polygon-centroid";
+
 const centroid = polygonCentroid([
   { x: 0, y: 0 },
   { x: 0, y: 1 },
   { x: 1, y: 1 },
 ]);
+// { x: 0.3333333333333333, y: 0.6666666666666666 }
 ```
+
+## API
+
+### `polygonCentroid(points)`
+
+Takes an array of `{ x, y }` points, one per corner, in order. Clockwise and counterclockwise both work. The last corner connects back to the first, so you don't need to repeat the first point at the end (though you can).
+
+Returns the centroid as `{ x, y }`.
+
+Throws a `RangeError` if you pass fewer than 3 points, or if the points enclose no area (for example, they all sit on one line).
+
+The polygon's edges must not cross each other. The function doesn't check this, and the result is meaningless for a polygon that crosses itself.
+
+## License
+
+MIT
