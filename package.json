@@ -1,19 +1,33 @@
 {
   "name": "@quentinroy/polygon-centroid",
   "version": "1.0.1",
-  "description": "Chunk an array into successive pairs.",
-  "main": "index.js",
-  "files": [],
+  "description": "Calculate the centroid of a non-self-intersecting polygon.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
   "scripts": {
-    "test": "nyc --reporter=text --reporter=lcovonly ava"
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/*.test.ts",
+    "prepublishOnly": "npm run build"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/QuentinRoy/polygon-centroid.git"
+    "url": "git+https://github.com/QuentinRoy/polygon-centroid.git"
   },
   "keywords": [
     "centroid",
-    "polygon"
+    "polygon",
+    "geometry"
   ],
   "author": "Quentin Roy <quentin@quentinroy.fr>",
   "license": "MIT",
@@ -21,11 +35,11 @@
     "url": "https://github.com/QuentinRoy/polygon-centroid/issues"
   },
   "homepage": "https://github.com/QuentinRoy/polygon-centroid",
-  "devDependencies": {
-    "ava": "^4.0.1",
-    "nyc": "^15.1.0"
-  },
   "engines": {
-    "node": ">=6.4.0"
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   }
 }
