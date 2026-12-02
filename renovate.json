@@ -1,17 +1,9 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "schedule:weekends",
-    "config:js-lib",
+    "config:recommended",
     ":automergeMinor",
-    ":automergeBranchPush",
     ":semanticCommits",
-    ":rebaseStalePrs",
     ":semanticCommitScopeDisabled"
-  ],
-  "packageRules": [
-    {
-      "packageNames": ["ava", "nyc"],
-      "groupName": "test"
-    }
   ]
 }
