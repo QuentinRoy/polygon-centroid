@@ -1,6 +1,6 @@
 {
   "name": "@quentinroy/polygon-centroid",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "Calculate the centroid of a non-self-intersecting polygon.",
   "type": "module",
   "exports": {
